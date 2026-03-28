@@ -1,0 +1,204 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #050b10;
+    color: white;
+    padding-top: 90px;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 20px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(5, 11, 16, 0.9);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    z-index: 1000;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+    color: #c6ff00;
+}
+
+.logo-circle {
+    background: #c6ff00;
+    color: black;
+    padding: 10px 12px;
+    border-radius: 50%;
+    font-size: 12px;
+}
+
+/* NAV LINKS */
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #aaa;
+    font-size: 13px;
+    letter-spacing: 1px;
+    position: relative;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: white;
+}
+
+.nav-links a.active {
+    color: #c6ff00;
+}
+
+/* UNDERLINE EFFECT */
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -6px;
+    left: 0;
+    background: #c6ff00;
+    transition: 0.3s;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+/* ================= ABOUT SECTION ================= */
+.about {
+    display: flex;
+    padding: 80px;
+    gap: 50px;
+}
+
+/* LEFT SIDE */
+.about-left {
+    flex: ;
+}
+
+.about-left h1 {
+    font-size: 70px;
+    line-height: 1.1;
+    margin-bottom: 30px;
+}
+
+.about-left span {
+    color: #c6ff00;
+}
+
+.desc {
+    color: #aaa;
+    line-height: 1.8;
+    margin-bottom: 40px;
+    max-width: 500px;
+}
+
+/* MISSION & VISION */
+.info {
+    display: flex;
+    gap: 50px;
+}
+
+.info h3 {
+    color: #c6ff00;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.info p {
+    color: #888;
+}
+
+/* ================= RIGHT CARD ================= */
+.about-right {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* CARD CONTAINER */
+.card {
+    width: 400px;
+    height: 400px;
+    border-radius: 30px;
+    overflow: hidden; /* 🔥 important for image */
+    position: relative;
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: 0.3s;
+}
+
+/* IMAGE */
+.card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 30px;
+    opacity: 0.9;
+}
+
+/* DARK OVERLAY */
+.card::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    border-radius: 30px;
+    background: rgba(0,0,0,0.3);
+}
+
+/* GLOW EFFECT */
+.card::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 30px;
+    box-shadow: 0 0 60px rgba(198,255,0,0.2);
+    pointer-events: none;
+}
+
+/* HOVER */
+.card:hover {
+    transform: scale(1.03);
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width: 900px) {
+    .about {
+        flex-direction: column;
+    }
+
+    .about-left h1 {
+        font-size: 40px;
+    }
+
+    .info {
+        flex-direction: column;
+    }
+
+    .card {
+        width: 100%;
+        height: 300px;
+    }
+}
